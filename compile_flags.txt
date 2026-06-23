@@ -1,0 +1,2 @@
+-I./SFML/include
+-std=c++17

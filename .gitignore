@@ -1,0 +1,9 @@
+# Ignore compiled executable
+ZombieArena
+
+# Ignore SFML library (downloaded via setup_and_compile.sh)
+SFML/
+
+# OS-specific files
+.DS_Store
+.vscode/
