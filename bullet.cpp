@@ -31,43 +31,19 @@ Bullet::Bullet()
 {
 	m_BulletShape.setSize(sf::Vector2f(20, 20));
 }
-void Bullet::shoot(float startX, float startY,float targetX, float targetY)
+void Bullet::shoot(float startX, float startY, float targetX, float targetY)
 {
 	m_InFlight = true;
 	m_Position.x = startX;
 	m_Position.y = startY;
-	float gradient = (startX - targetX) / (startY - targetY);
 
-	if (gradient < 0)
-	{
-		gradient *= -1;
-	}
-	m_BulletDistanceY=m_BulletSpeed/(1+gradient);
-	m_BulletDistanceX=m_BulletSpeed*(gradient/(1+gradient));
-	//float ratioXY = m_BulletSpeed / (1 + gradient);
-
-//	m_BulletDistanceY = m_BulletSpeed*(1/1+;m_BulletDistanceX = ratioXY * gradient;
-	if (targetX < startX)
-	{
-		m_BulletDistanceX *= -1;
-	}
-
-	if (targetY < startY)
-	{
-		m_BulletDistanceY *= -1;
-	}
-	
-	/*float delX = targetX - startX;
+	float delX = targetX - startX;
 	float delY = targetY - startY;
-	float dist = sqrt(delX*delX + delY*delY);
-	m_BulletDistanceY = m_BulletSpeed*delY/dist;
-	m_BulletDistanceX = m_BulletSpeed*delX/dist; 
-	*/
+	float dist = sqrt(delX * delX + delY * delY);
+	if (dist == 0) dist = 1; // Prevent division by zero
 
-	// Finally, assign the results to the
-	// member variables
-	//m_XTarget = targetX;
-	//m_YTarget = targetY;
+	m_BulletDistanceX = m_BulletSpeed * delX / dist;
+	m_BulletDistanceY = m_BulletSpeed * delY / dist;
 
 	// Set a max range of 1000 pixels
 	float range = 1000;
